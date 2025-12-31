@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 💓</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+        
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #333;
+        }
+        .container {
+            width: 90%;
+            max-width: 420px;
+            text-align: center;
+        }
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-size: 2.8rem;
+            color: #e91e63;
+            margin: 0;
+        }
+        .big-year {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff4081;
+        }
+        p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin: 20px 0;
+            color: #555;
+        }
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #e91e63;
+            margin: 20px 0;
+        }
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        button {
+            margin-top: 30px;
+            padding: 15px 60px;
+            font-size: 1.4rem;
+            background: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255,64,129,0.3);
+        }
+        button:hover {
+            background: #f50057;
+        }
+        .hidden { display: none; }
+        .emoji { font-size: 3rem; margin: 10px 0; }
+        .loading-bar {
+            width: 80%;
+            height: 20px;
+            background: #eee;
+            border-radius: 10px;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+        .loading-fill {
+            width: 83%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff4081, #f50057);
+            animation: load 3s ease;
+        }
+        @keyframes load { from { width: 0; } to { width: 83%; } }
+    </style>
+</head>
+<body>
+
+<!-- Page 0: Starting -->
+<div class="container" id="page0">
+    <div class="card">
+        <h1>HAPPY NEW YEAR!</h1>
+        <div class="big-year">2026</div>
+        <div class="emoji">🐱🎉</div>
+        <p>See what I made for you</p>
+        <button onclick="next(1)">Tap to Open ❤️</button>
+    </div>
+</div>
+
+<!-- Page 1 -->
+<div class="container hidden" id="page1">
+    <div class="card">
+        <img src="https://media.istockphoto.com/id/1127051741/photo/cute-hamster-on-red-background-with-christmas-tree-and-gifts.jpg?s=612x612&w=is&k=20&c=MFg6pfcVX4S1POfyAExlh6gp4SEz3MkzTwIMiWYLRyI=" alt="Cute hamster">
+        <h1>HAPPY NEW YEAR TO YOU!</h1>
+        <p>Thanks for being part of my 2025, now let's make 2026 even better!</p>
+        <p style="font-size:1rem; color:#888;">— MADE WITH CARE ♡ —</p>
+        <button onclick="next(2)">CONTINUE →</button>
+    </div>
+</div>
+
+<!-- Page 2: Bucket List -->
+<div class="container hidden" id="page2">
+    <div class="card">
+        <p class="handwritten">Goals for 2026</p>
+        <p style="font-size:1.8rem; font-weight:600;">Bucket List</p>
+        <p>☐ Visit a place you've always wanted to see</p>
+        <p>☐ Learn or read more consistently</p>
+        <p>☐ Take better care of your mind and body</p>
+        <p>☐ Spend quality time with people who matter</p>
+        <p>Ready to step into 2026?</p>
+        <button onclick="next(3)">LET'S GO!</button>
+    </div>
+</div>
+
+<!-- Page 3: A Thought -->
+<div class="container hidden" id="page3">
+    <div class="card">
+        <img src="https://thumbs.dreamstime.com/z/cute-cat-wearing-santa-hat-cozy-scarf-decorated-christmas-tree-furry-big-eyes-adorned-festive-warm-sitting-330911288.jpg" alt="Cute cat">
+        <p class="handwritten">A Thought:</p>
+        <p>Your presence has a way of making things better.</p>
+        <p style="font-size:1.2rem; color:#888;">You're appreciated more than you know ☺️</p>
+        <button onclick="next(4)">Continue →</button>
+    </div>
+</div>
+
+<!-- Page 4: Ready for 2026 -->
+<div class="container hidden" id="page4">
+    <div class="card">
+        <img src="https://thumbs.dreamstime.com/b/christmas-cute-funny-baby-hamster-red-santa-hat-claus-new-year-portrait-domestic-animal-pet-tree-decoration-bokeh-293910550.jpg" alt="Cute hamster santa">
+        <p class="handwritten">Ready for 2026?</p>
+        <p>A new chapter is waiting to be written...</p>
+        <button onclick="next(5)">IGNITE THE SPARK</button>
+    </div>
+</div>
+
+<!-- Page 5: Loading -->
+<div class="container hidden" id="page5">
+    <div class="card">
+        <div class="emoji">🐹</div>
+        <p class="handwritten">closing 2025 on a good note...</p>
+        <p>PREPARING SOMETHING FOR 2026: 83%</p>
+        <div class="loading-bar"><div class="loading-fill"></div></div>
+    </div>
+</div>
+
+<!-- Page 6: Sealed Note -->
+<div class="container hidden" id="page6">
+    <div class="card">
+        <div class="emoji">✉️</div>
+        <p>Sealed ✉</p>
+        <p class="handwritten">Happy New Year! May 2026</p>
+        <p>...bring positive vibes!</p>
+        <button onclick="next(7)">START THE JOURNEY</button>
+    </div>
+</div>
+
+<!-- Page 7: One Last Note -->
+<div class="container hidden" id="page7">
+    <div class="card">
+        <img src="https://media.istockphoto.com/id/1071006846/photo/red-british-cat-in-knitted-hat-and-scarf-sitting-under-christmas-tree-and-present-boxes.jpg?s=612x612&w=0&k=20&c=McatzG_jgUbkJ-tWbfS6pXhd0fAvamuyyx8pNp9s0_M=" alt="Cute cat">
+        <p>Hey dear,</p>
+        <p class="handwritten">One Last Note</p>
+        <p>As the new year begins, I just wanted to share a few good thoughts with you.</p>
+        <p>I hope the coming year brings you peace, growth, and many small wins.</p>
+        <button onclick="next(8)">SEAL IT ✉</button>
+    </div>
+</div>
+
+<!-- Page 8: Cassette Style + Final -->
+<div class="container hidden" id="page8">
+    <div class="card">
+        <img src="https://www.shutterstock.com/shutterstock/photos/2230473595/display_1500/stock-photo-walkman-cassette-tape-recorder-retro-cartoon-2230473595.jpg" alt="Cassette" style="width:200px;">
+        <p>GOOD VIBES ONLY</p>
+        <p>For a Reason</p>
+        <p>SOME MOMENTS JUST FEEL RIGHT</p>
+        <p class="handwritten">Just Saying:</p>
+        <p>Sometimes people forget to say it out loud. ❤️</p>
+        <br><br>
+        <p class="handwritten" style="font-size:2.5rem;">Your Akshat 🫣💓</p>
+        <div class="emoji">❤️❤️❤️</div>
+    </div>
+</div>
+
+<script>
+    let currentPage = 0;
+    function next(page) {
+        document.getElementById('page' + currentPage).classList.add('hidden');
+        document.getElementById('page' + page).classList.remove('hidden');
+        currentPage = page;
+        
+        confetti({
+            particleCount: 120,
+            spread: 80,
+            origin: { y: 0.6 },
+            colors: ['#ff4081', '#f50057', '#ffab40', '#fff']
+        });
+        
+        if (page === 5) {
+            setTimeout(() => next(6), 4000); // Auto next after loading
+        }
+        if (page === 8) {
+            setTimeout(() => {
+                confetti({ particleCount: 300, spread: 120 });
+            }, 500);
+        }
+    }
+    
+    window.onload = () => {
+        confetti({ particleCount: 150, spread: 100 });
+    };
+</script>
+
+</body>
+</html>
